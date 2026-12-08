@@ -1,133 +1,336 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Conecta Empleo</title>
-<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Conecta Empleo - Plataforma inclusiva y centrada en el usuario para el desarrollo profesional.">
+  <title>Conecta Empleo | Plataforma de Desarrollo Profesional</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<a class="skip" href="#main">Saltar al contenido</a>
-<header class="topbar">
-  <div class="brand" aria-label="Conecta Empleo">Conecta Empleo</div>
-  <nav aria-label="Secciones principales">
-    <ul role="tablist" class="tabs">
-      <li><button role="tab" id="tab-1" aria-controls="view-1" aria-selected="true" data-view="1">Primer empleo</button></li>
-      <li><button role="tab" id="tab-2" aria-controls="view-2" aria-selected="false" data-view="2">Centro de carrera</button></li>
-      <li><button role="tab" id="tab-3" aria-controls="view-3" aria-selected="false" data-view="3">Modo accesible</button></li>
-    </ul>
-  </nav>
-</header>
 
-<main id="main">
-<!-- PANTALLA 1 -->
-<section id="view-1" role="tabpanel" aria-labelledby="tab-1" class="view active">
-  <h1>Portal junior y primer empleo</h1>
-  <p class="lead">Encuentra prácticas y puestos sin experiencia, y revisa tus requisitos antes de postular.</p>
-  <div class="grid3">
-    <aside class="card" aria-label="Filtros">
-      <h2>Filtros</h2>
-      <label for="f-carrera">Carrera</label>
-      <select id="f-carrera">
-        <option value="">Todas</option><option>Ingeniería de Software</option><option>Administración</option><option>Diseño</option>
-      </select>
-      <label for="f-nivel">Nivel requerido</label>
-      <select id="f-nivel">
-        <option value="">Todos</option><option>Sin experiencia</option><option>Prácticas</option>
-      </select>
-      <label for="f-sal">Salario mínimo: <output id="f-sal-out">S/ 0</output></label>
-      <input type="range" id="f-sal" min="0" max="3000" step="100" value="0">
-      <h3>Vacantes encontradas</h3>
-      <ul id="job-list" class="joblist"></ul>
-    </aside>
+  <!-- Enlace de salto para lectores de pantalla y navegación por teclado -->
+  <a class="skip" href="#main">Saltar al contenido principal</a>
 
-    <article class="card" aria-live="polite" aria-label="Detalle de la vacante">
-      <div id="job-detail"></div>
-    </article>
-
-    <aside class="card" aria-label="Asistente de IA">
-      <h2>Brechas formativas <span class="tag-ai">IA</span></h2>
-      <label class="check"><input type="checkbox" id="ai1-toggle" checked> Usar mi CV para sugerencias</label>
-      <div id="ai1-out"></div>
-    </aside>
-  </div>
-</section>
-
-<!-- PANTALLA 2 -->
-<section id="view-2" role="tabpanel" aria-labelledby="tab-2" class="view" hidden>
-  <h1>Centro de carrera y reconversión sectorial</h1>
-  <div class="card">
-    <h2>Seguimiento de tu postulación: Analista de Datos, Banco Andino</h2>
-    <ol class="timeline" id="timeline"></ol>
-    <div class="progress" role="progressbar" aria-label="Progreso de la postulación" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><span id="tl-bar"></span></div>
-    <button class="btn" id="tl-next">Simular siguiente etapa</button>
-    <p id="tl-status" class="status" role="status"></p>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <h2>Comparador de ofertas</h2>
-      <div class="tablewrap">
-        <table>
-          <caption class="sr">Comparación de tres ofertas</caption>
-          <thead><tr><th scope="col">Criterio</th><th scope="col">Banco Andino</th><th scope="col">PagaYa</th><th scope="col">Retail Sur</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Remuneración</th><td>S/ 5,200</td><td>S/ 6,000</td><td>S/ 4,500</td></tr>
-            <tr><th scope="row">Modalidad</th><td>Híbrido</td><td>Remoto</td><td>Presencial</td></tr>
-            <tr><th scope="row">Crecimiento</th><td>Alto</td><td>Muy alto</td><td>Medio</td></tr>
-            <tr><th scope="row">Cierre</th><td id="d1"></td><td id="d2"></td><td id="d3"></td></tr>
-          </tbody>
-        </table>
+  <!-- ENCABEZADO Y NAVEGACIÓN PRINCIPAL (30% Color Secundario) -->
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="brand" aria-label="Conecta Empleo">
+        Conecta Empleo <span class="brand-badge">UX/UI</span>
       </div>
-    </div>
-    <div class="card">
-      <h2>Habilidades transferibles <span class="tag-ai">IA</span></h2>
-      <p>Afinidad con el sector <strong>FinTech</strong></p>
-      <p class="big" id="aff-num" aria-live="polite">0%</p>
-      <div class="progress" role="progressbar" aria-label="Afinidad con FinTech" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="aff-bar"></span></div>
-      <label for="s-sal">Priorizar salario: <output id="o-sal">50</output>%</label>
-      <input type="range" id="s-sal" min="0" max="100" value="50">
-      <label for="s-rem">Priorizar trabajo remoto: <output id="o-rem">50</output>%</label>
-      <input type="range" id="s-rem" min="0" max="100" value="50">
-      <p>Oferta recomendada: <strong id="aff-best"></strong></p>
-      <p class="muted">Tus habilidades de ventas, atención al cliente y Excel se trasladan a roles de análisis y soporte financiero.</p>
-    </div>
-  </div>
-</section>
-
-<!-- PANTALLA 3 -->
-<section id="view-3" role="tabpanel" aria-labelledby="tab-3" class="view" hidden>
-  <div class="mobile">
-    <h1>Busca empleo fácil</h1>
-    <div class="a11ybar" role="group" aria-label="Opciones de accesibilidad">
-      <button class="btn-alt" id="btn-font" aria-label="Aumentar tamaño del texto">A+ Texto</button>
-      <button class="btn-alt" id="btn-contrast" aria-pressed="false" aria-label="Activar alto contraste">Alto contraste</button>
+      <span class="brand-sub">Empleabilidad accesible y centrada en ti</span>
     </div>
 
-    <div class="card">
-      <h2>Buscar con la voz <span class="tag-ai">IA</span></h2>
-      <button class="btn big-btn" id="btn-voice" aria-label="Hablar para buscar">🎤 Toca y habla</button>
-      <label for="voice-text">Lo que entendimos (puedes corregirlo)</label>
-      <input type="text" id="voice-text" placeholder="Aquí aparecerá tu búsqueda">
-    </div>
+    <nav aria-label="Secciones principales por perfil de usuario">
+      <ul role="tablist" class="tabs">
+        <li role="presentation">
+          <button role="tab" id="tab-1" aria-controls="view-1" aria-selected="true" data-view="1">
+            1. Primer empleo
+          </button>
+        </li>
+        <li role="presentation">
+          <button role="tab" id="tab-2" aria-controls="view-2" aria-selected="false" data-view="2">
+            2. Centro de carrera
+          </button>
+        </li>
+        <li role="presentation">
+          <button role="tab" id="tab-3" aria-controls="view-3" aria-selected="false" data-view="3">
+            3. Modo accesible
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </header>
 
-    <div class="card">
-      <h2>Asistente de ventas, Tienda Central</h2>
-      <p>Sueldo S/ 1,800. Turno mañana. Cerca de tu casa. Experiencia en <strong>CRM omnicanal</strong>.</p>
-      <button class="btn-alt big-btn" id="btn-gloss" aria-expanded="false" aria-controls="gloss">❓ ¿Qué significa CRM omnicanal?</button>
-      <p id="gloss" class="gloss" hidden>Es un programa donde la empresa guarda los datos de sus clientes. “Omnicanal” quiere decir que los atienden igual por tienda, teléfono, WhatsApp o web.</p>
-    </div>
+  <main id="main">
 
-    <div class="card">
-      <h2>Postular</h2>
-      <label class="check big-check"><input type="checkbox" id="privacy"> Autorizo que mi CV guardado se comparta solo con Tienda Central.</label>
-      <button class="btn big-btn" id="btn-send" disabled aria-label="Enviar mi perfil guardado">Enviar mi perfil</button>
-      <p class="muted" id="send-hint">Marca la casilla para poder enviar.</p>
-    </div>
-  </div>
-</section>
-</main>
+    <!-- ===================================================================== -->
+    <!-- PANTALLA 1: ESTUDIANTES Y RECIÉN EGRESADOS                             -->
+    <!-- ===================================================================== -->
+    <section id="view-1" role="tabpanel" aria-labelledby="tab-1" class="view active">
+      <div class="view-header">
+        <div>
+          <h1>Portal junior y primer empleo</h1>
+          <p class="lead">Encuentra prácticas y puestos sin experiencia, y valida tus requisitos antes de postular.</p>
+        </div>
+        <span class="hci-pill" aria-label="Principios aplicados">Prevención de errores • Reconocer antes que recordar</span>
+      </div>
 
-<div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="script.js"></script>
+      <div class="grid3">
+        <!-- Columna 1: Filtros y Lista de Vacantes -->
+        <aside class="card" aria-label="Filtros de búsqueda">
+          <div class="card-head">
+            <h2>Filtros de perfil</h2>
+            <button type="button" class="btn-link" id="f-reset" aria-label="Restablecer todos los filtros">Limpiar</button>
+          </div>
+
+          <div class="field">
+            <label for="f-carrera">Carrera profesional</label>
+            <select id="f-carrera">
+              <option value="">Todas las carreras</option>
+              <option>Ingeniería de Software</option>
+              <option>Administración</option>
+              <option>Diseño</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="f-nivel">Nivel de experiencia requerido</label>
+            <select id="f-nivel">
+              <option value="">Todos los niveles</option>
+              <option>Sin experiencia</option>
+              <option>Prácticas</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="f-sal">Expectativa salarial mínima: <output id="f-sal-out">S/ 0</output></label>
+            <input type="range" id="f-sal" min="0" max="3000" step="100" value="0">
+            <div class="range-hints" aria-hidden="true">
+              <span>S/ 0</span>
+              <span>S/ 1,500</span>
+              <span>S/ 3,000</span>
+            </div>
+          </div>
+
+          <hr class="sep">
+
+          <h3>Vacantes compatibles</h3>
+          <p class="muted small">Selecciona una oferta para revisar su checklist:</p>
+          <ul id="job-list" class="joblist" aria-label="Lista de vacantes encontradas"></ul>
+        </aside>
+
+        <!-- Columna 2: Detalle de Vacante y Validador de Requisitos -->
+        <article class="card" aria-live="polite" aria-label="Detalle y validación de la vacante">
+          <div id="job-detail"></div>
+        </article>
+
+        <!-- Columna 3: Asistente IA con Control del Usuario -->
+        <aside class="card ai-panel" aria-label="Asistente de inteligencia artificial">
+          <h2>Brechas formativas <span class="tag-ai">IA</span></h2>
+          <p class="muted small">Analizamos la vacante seleccionada frente a tu perfil académico para sugerir mejoras.</p>
+
+          <div class="control-box">
+            <label class="check">
+              <input type="checkbox" id="ai1-toggle" checked>
+              <span>Permitir análisis basado en mi CV</span>
+            </label>
+            <p class="muted tiny">Puedes desactivar esta opción en cualquier momento.</p>
+          </div>
+
+          <div id="ai1-out"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PANTALLA 2: PROFESIONALES Y RECONVERSIÓN LABORAL                      -->
+    <!-- ===================================================================== -->
+    <section id="view-2" role="tabpanel" aria-labelledby="tab-2" class="view" hidden>
+      <div class="view-header">
+        <div>
+          <h1>Centro de carrera y reconversión sectorial</h1>
+          <p class="lead">Monitorea tus procesos activos, compara beneficios y descubre roles compatibles en nuevos sectores.</p>
+        </div>
+        <span class="hci-pill">Visibilidad del estado • Control del algoritmo</span>
+      </div>
+
+      <!-- Bloque Superior: Seguimiento en Tiempo Real -->
+      <section class="card" aria-labelledby="tl-heading">
+        <div class="card-head">
+          <h2 id="tl-heading">Seguimiento de postulación: Analista de Datos — Banco Andino</h2>
+          <span class="badge-live">En proceso activo</span>
+        </div>
+
+        <ol class="timeline" id="timeline"></ol>
+
+        <div class="progress" role="progressbar" aria-label="Progreso de la postulación" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25">
+          <span id="tl-bar"></span>
+        </div>
+
+        <div class="timeline-actions">
+          <button type="button" class="btn" id="tl-next">Simular avance de etapa</button>
+          <p id="tl-status" class="status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- Bloque Inferior: Comparador + Motor IA -->
+      <div class="grid2">
+        <!-- Comparador Multiparámetro -->
+        <section class="card" aria-labelledby="comp-heading">
+          <h2 id="comp-heading">Comparador multiparámetro de ofertas</h2>
+          <p class="muted small">Evalúa condiciones clave lado a lado antes de tomar una decisión.</p>
+
+          <div class="tablewrap">
+            <table>
+              <caption class="sr">Comparación de tres ofertas laborales por remuneración, modalidad, crecimiento y fecha de cierre</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Criterio</th>
+                  <th scope="col">Banco Andino</th>
+                  <th scope="col">PagaYa</th>
+                  <th scope="col">Retail Sur</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Remuneración</th>
+                  <td>S/ 5,200</td>
+                  <td><strong>S/ 6,000</strong></td>
+                  <td>S/ 4,500</td>
+                </tr>
+                <tr>
+                  <th scope="row">Modalidad</th>
+                  <td>Híbrido (2 días)</td>
+                  <td><strong>100% Remoto</strong></td>
+                  <td>Presencial</td>
+                </tr>
+                <tr>
+                  <th scope="row">Crecimiento</th>
+                  <td>Alto</td>
+                  <td>Muy alto</td>
+                  <td>Medio</td>
+                </tr>
+                <tr>
+                  <th scope="row">Beneficios</th>
+                  <td>EPS + Bonos</td>
+                  <td>Horario flexible</td>
+                  <td>Vales de alimentos</td>
+                </tr>
+                <tr>
+                  <th scope="row">Fecha límite</th>
+                  <td id="d1"></td>
+                  <td id="d2"></td>
+                  <td id="d3"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Motor IA de Habilidades Transferibles -->
+        <section class="card ai-panel" aria-labelledby="ai2-heading">
+          <h2 id="ai2-heading">Habilidades transferibles <span class="tag-ai">IA</span></h2>
+          <p>Compatibilidad estimada con el sector <strong>FinTech</strong>:</p>
+
+          <div class="aff-display">
+            <p class="big" id="aff-num" aria-live="polite">0%</p>
+            <span class="muted small">Índice recalculable en tiempo real</span>
+          </div>
+
+          <div class="progress" role="progressbar" aria-label="Afinidad con el sector FinTech" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span id="aff-bar"></span>
+          </div>
+
+          <fieldset class="sliders-box">
+            <legend class="small bold">Personaliza los criterios de recomendación:</legend>
+
+            <div class="field">
+              <label for="s-sal">Priorizar salario: <output id="o-sal">50</output>%</label>
+              <input type="range" id="s-sal" min="0" max="100" value="50">
+            </div>
+
+            <div class="field">
+              <label for="s-rem">Priorizar trabajo remoto: <output id="o-rem">50</output>%</label>
+              <input type="range" id="s-rem" min="0" max="100" value="50">
+            </div>
+          </fieldset>
+
+          <div class="ai-result">
+            <p>Oferta recomendada para ti: <strong id="aff-best"></strong></p>
+            <p class="muted small">
+              <strong>¿Por qué?</strong> Tus habilidades en <em>gestión de clientes, análisis en Excel y resolución de incidencias</em> se transfieren directamente a operaciones digitales.
+            </p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PANTALLA 3: ACCESIBILIDAD, MOVILIDAD Y PRIVACIDAD                     -->
+    <!-- ===================================================================== -->
+    <section id="view-3" role="tabpanel" aria-labelledby="tab-3" class="view" hidden>
+      <div class="mobile">
+        <div class="mobile-header">
+          <h1>Busca empleo fácil</h1>
+          <p class="muted">Diseño simplificado, lectura clara y control total de tus datos.</p>
+        </div>
+
+        <!-- Barra de Accesibilidad -->
+        <div class="a11ybar" role="group" aria-label="Herramientas de accesibilidad visual">
+          <button type="button" class="btn-alt" id="btn-font" aria-label="Aumentar o restablecer el tamaño del texto">
+            A+ Tamaño de letra
+          </button>
+          <button type="button" class="btn-alt" id="btn-contrast" aria-pressed="false" aria-label="Activar o desactivar modo de alto contraste">
+            Alto contraste
+          </button>
+        </div>
+
+        <!-- Búsqueda Multimodal por Voz -->
+        <section class="card ai-panel" aria-labelledby="voice-heading">
+          <h2 id="voice-heading">Buscar con la voz <span class="tag-ai">IA</span></h2>
+          <p class="small">Evita escribir formularios largos. Di el puesto o distrito que buscas.</p>
+
+          <button type="button" class="btn big-btn" id="btn-voice" aria-label="Presionar para hablar y buscar empleo">
+            🎤 Toca y habla
+          </button>
+
+          <div class="field mt-1">
+            <label for="voice-text">Lo que entendimos (puedes editar el texto):</label>
+            <input type="text" id="voice-text" placeholder="Aquí aparecerá tu búsqueda...">
+          </div>
+        </section>
+
+        <!-- Oferta con Glosario en Lenguaje Sencillo -->
+        <article class="card" aria-labelledby="offer3-heading">
+          <span class="badge-simple">Oferta verificada • Cerca de tu zona</span>
+          <h2 id="offer3-heading">Asistente de ventas — Tienda Central</h2>
+
+          <ul class="simple-specs">
+            <li><strong>Sueldo:</strong> S/ 1,800 al mes (en planilla)</li>
+            <li><strong>Horario:</strong> Turno mañana (8:00 a. m. – 4:00 p. m.)</li>
+            <li><strong>Requisito:</strong> Manejo básico de <strong>CRM omnicanal</strong></li>
+          </ul>
+
+          <button type="button" class="btn-alt big-btn" id="btn-gloss" aria-expanded="false" aria-controls="gloss">
+            ❓ ¿Qué significa "CRM omnicanal"?
+          </button>
+
+          <div id="gloss" class="gloss" hidden>
+            <strong>Explicación en palabras sencillas:</strong> Es un programa en la computadora donde se guardan los datos de los clientes. <em>"Omnicanal"</em> significa atenderlos por igual en tienda, teléfono, WhatsApp o página web.
+          </div>
+        </article>
+
+        <!-- Postulación Rápida con Control de Privacidad -->
+        <section class="card" aria-labelledby="post3-heading">
+          <h2 id="post3-heading">Postular con tu perfil guardado</h2>
+          <p class="small muted">Tus datos personales y CV ya están listos. No necesitas volver a llenarlos.</p>
+
+          <div class="privacy-box">
+            <label class="check big-check">
+              <input type="checkbox" id="privacy">
+              <span>Autorizo que mi CV guardado se comparta <strong>únicamente con Tienda Central</strong>.</span>
+            </label>
+          </div>
+
+          <button type="button" class="btn big-btn" id="btn-send" disabled aria-label="Enviar mi perfil guardado a Tienda Central">
+            Enviar mi perfil
+          </button>
+          <p class="muted small mt-05" id="send-hint" role="status">Marca la casilla de autorización para activar el envío.</p>
+        </section>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="footer">
+    <p><strong>Conecta Empleo</strong> — Diseño Centrado en el Usuario (HCI) • Cumplimiento WCAG AA • Protección de Datos Personales</p>
+  </footer>
+
+  <!-- NOTIFICACIÓN FLOTANTE GLOBAL (Retroalimentación inmediata) -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
 </body>
 </html>
