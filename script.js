@@ -1,789 +1,749 @@
-:root {
-  /* Regla 60-30-10 estricta */
-  --bg: #F8FAFC;          /* 60% Blanco humo (Dominante) */
-  --surface: #FFFFFF;
-  --navy: #1E3A8A;        /* 30% Azul marino (Secundario) */
-  --accent: #0D9488;      /* 10% Verde (Acento) */
-  --text: #0F172A;
-  --muted: #475569;
-  --line: #E2E8F0;
-  --on-accent: #FFFFFF;
-  --on-navy: #FFFFFF;
-
-  /* Variables de apoyo UX/UI */
-  --navy-soft: rgba(30, 58, 138, 0.08);
-  --accent-soft: rgba(13, 148, 136, 0.12);
-  --danger-soft: #FEF2F2;
-  --danger-border: #DC2626;
-  --danger-text: #B91C1C;
-  --warn-soft: #FFFBEB;
-  --warn-text: #B45309;
-  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.08);
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-}
-
-/* Escalado de accesibilidad */
-html { font-size: 100%; scroll-behavior: smooth; }
-html.fs1 { font-size: 110%; }
-html.fs2 { font-size: 120%; }
-html.fs3 { font-size: 130%; }
-
-/* Modo Alto Contraste (WCAG AAA) */
-body.hc {
-  --bg: #000000;
-  --surface: #0A0A0A;
-  --navy: #000000;
-  --accent: #2DD4BF;
-  --text: #FFFFFF;
-  --muted: #F1F5F9;
-  --line: #FFFFFF;
-  --on-accent: #000000;
-  --on-navy: #FFFFFF;
-  --navy-soft: #1E1E1E;
-  --accent-soft: #1E1E1E;
-  --danger-soft: #1E1E1E;
-  --danger-border: #FCA5A5;
-  --danger-text: #FCA5A5;
-  --warn-soft: #1E1E1E;
-  --warn-text: #FDE047;
-  --shadow-sm: none;
-  --shadow-md: none;
-}
-
-*, *::before, *::after { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-}
-
-/* Tipografía y Jerarquía */
-h1 { font-size: 1.85rem; margin: 0 0 0.35rem; color: var(--navy); letter-spacing: -0.02em; line-height: 1.2; }
-h2 { font-size: 1.22rem; margin: 0 0 0.75rem; color: var(--navy); letter-spacing: -0.01em; }
-h3 { font-size: 1.02rem; margin: 1.2rem 0 0.5rem; color: var(--navy); }
-body.hc h1, body.hc h2, body.hc h3 { color: #FFFFFF; }
-
-.lead { font-size: 1.02rem; margin: 0; color: var(--muted); }
-.muted { color: var(--muted); }
-.small { font-size: 0.9rem; }
-.bold { font-weight: 700; }
-
-/* Utilidades de espaciado */
-.mt-0 { margin-top: 0; }
-.mt-05 { margin-top: 0.5rem; }
-.mt-1 { margin-top: 1rem; }
-.mb-0 { margin-bottom: 0; }
-.mb-02 { margin-bottom: 0.2rem; }
-.mb-135 { margin-bottom: 1.35rem; }
-.sep { border: 0; border-top: 1px solid var(--line); margin: 1.25rem 0; }
-
-/* Accesibilidad y Foco */
-.skip {
-  position: absolute;
-  left: -9999px;
-  background: var(--navy);
-  color: var(--on-navy);
-  padding: 0.75rem 1.2rem;
-  border-radius: var(--radius-sm);
-  font-weight: 700;
-  text-decoration: none;
-}
-.skip:focus { left: 12px; top: 12px; z-index: 50; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-body.hc :focus-visible { outline-color: #FFFF00; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
-
-/* Barra superior (Topbar - 30% Azul Marino) */
-.topbar {
-  background: var(--navy);
-  color: var(--on-navy);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.9rem 1.75rem;
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  box-shadow: var(--shadow-md);
-}
-body.hc .topbar { border-bottom: 2px solid #FFFFFF; }
-
-.brand-group { display: flex; flex-direction: column; gap: 0.1rem; }
-.brand {
-  font-weight: 800;
-  font-size: 1.38rem;
-  letter-spacing: -0.01em;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-.brand-badge {
-  background: var(--accent);
-  color: var(--on-accent);
-  font-size: 0.7rem;
-  font-weight: 800;
-  padding: 0.15rem 0.5rem;
-  border-radius: 6px;
-  letter-spacing: 0.05em;
-}
-.brand-sub { font-size: 0.82rem; opacity: 0.88; }
-
-.topbar-right {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.85rem;
-}
-
-.tabs { display: flex; gap: 0.45rem; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
-.tabs button {
-  background: rgba(255, 255, 255, 0.12);
-  color: var(--on-navy);
-  border: 2px solid transparent;
-  border-radius: 10px;
-  padding: 0.55rem 1.1rem;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-.tabs button:hover {
-  background: rgba(255, 255, 255, 0.22);
-  transform: translateY(-1px);
-}
-.tabs button[aria-selected="true"] {
-  background: #FFFFFF;
-  color: var(--navy);
-  font-weight: 700;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-}
-body.hc .tabs button { border-color: #FFFFFF; background: #000000; }
-body.hc .tabs button[aria-selected="true"] { background: #FFFFFF; color: #000000; }
-
-.a11y-mini { display: flex; gap: 0.35rem; }
-.btn-top-a11y {
-  background: transparent;
-  color: var(--on-navy);
-  border: 1.5px solid rgba(255, 255, 255, 0.45);
-  border-radius: 8px;
-  padding: 0.4rem 0.65rem;
-  font: inherit;
-  font-size: 0.82rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-.btn-top-a11y:hover, .btn-top-a11y[aria-pressed="true"] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--on-accent);
-}
-
-/* Estructura Principal (60% Blanco Humo) */
-main {
-  max-width: 1260px;
-  width: 100%;
-  margin: 0 auto;
-  padding: 1.75rem 1.5rem 4rem;
-  flex: 1;
-}
-
-.view[hidden] { display: none; }
-.view.active { animation: fadeSlideIn 0.26s ease-out; }
-
-@keyframes fadeSlideIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.view-header {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
-  margin-bottom: 1.6rem;
-  padding-bottom: 1rem;
-  border-bottom: 2px solid var(--line);
-}
-
-.hci-pill {
-  background: var(--navy-soft);
-  color: var(--navy);
-  border: 1px solid rgba(30, 58, 138, 0.2);
-  padding: 0.4rem 0.9rem;
-  border-radius: 999px;
-  font-size: 0.82rem;
-  font-weight: 700;
-}
-body.hc .hci-pill { color: #FFFFFF; border-color: #FFFFFF; }
-
-.grid3 { display: grid; grid-template-columns: 290px 1fr 310px; gap: 1.35rem; align-items: start; }
-.grid2-equal { display: grid; grid-template-columns: 1fr 1fr; gap: 1.35rem; align-items: start; }
-.stack-col { display: flex; flex-direction: column; gap: 1.35rem; }
-
-@media(max-width: 980px) {
-  .grid3, .grid2-equal { grid-template-columns: 1fr; }
-}
-
-/* Tarjetas */
-.card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-top: 4px solid var(--navy);
-  border-radius: var(--radius-lg);
-  padding: 1.45rem;
-  box-shadow: var(--shadow-sm);
-  transition: box-shadow 0.2s ease;
-}
-.card:hover { box-shadow: var(--shadow-md); }
-body.hc .card { border: 2px solid #FFFFFF; }
-
-.card.accent-top {
-  border-top-color: var(--accent);
-  background: linear-gradient(180deg, rgba(13, 148, 136, 0.04) 0%, var(--surface) 40%);
-}
-body.hc .card.accent-top { background: var(--surface); }
-
-.card.danger-border {
-  border-top-color: var(--danger-border);
-}
-
-.card-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 0.65rem;
-}
-.card-head h2 { margin: 0; }
-
-/* KPIs Pantalla 1 */
-.kpi-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.15rem;
-  margin-bottom: 1.35rem;
-}
-@media(max-width: 820px) { .kpi-grid { grid-template-columns: 1fr; } }
-
-.kpi-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-left: 5px solid var(--accent);
-  border-radius: var(--radius-md);
-  padding: 1.1rem 1.3rem;
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-body.hc .kpi-card { border: 2px solid #FFFFFF; }
-.kpi-label { font-size: 0.85rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
-.kpi-value { font-size: 1.9rem; font-weight: 800; color: var(--navy); line-height: 1.15; }
-.kpi-value.kpi-sm { font-size: 1.25rem; padding: 0.25rem 0; }
-body.hc .kpi-value { color: #FFFFFF; }
-.kpi-foot { font-size: 0.82rem; color: var(--accent); font-weight: 600; }
-
-/* Sub-cajas y Formularios */
-.sub-box {
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  padding: 1.1rem;
-  margin-top: 0.75rem;
-}
-
-.form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.85rem;
-}
-@media(max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
-
-.inline-form {
-  display: flex;
-  gap: 0.55rem;
-  align-items: stretch;
-}
-.inline-form input { flex: 1; }
-
-.field { margin-bottom: 0.9rem; }
-label { display: block; margin-bottom: 0.3rem; font-weight: 600; font-size: 0.9rem; }
-
-select, input[type=text], input[type=number] {
-  width: 100%;
-  padding: 0.65rem 0.85rem;
-  font: inherit;
-  font-size: 0.95rem;
-  border: 2px solid var(--line);
-  border-radius: 10px;
-  background: var(--surface);
-  color: var(--text);
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-select:hover, input[type=text]:hover, input[type=number]:hover { border-color: var(--navy); }
-select:focus, input[type=text]:focus, input[type=number]:focus {
-  border-color: var(--navy);
-  box-shadow: 0 0 0 3px var(--navy-soft);
-  outline: none;
-}
-body.hc select, body.hc input[type=text], body.hc input[type=number] { border-color: #FFFFFF; }
-
-input[type=range] {
-  width: 100%;
-  accent-color: var(--accent);
-  height: 8px;
-  cursor: pointer;
-}
-
-.range-hints {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.78rem;
-  color: var(--muted);
-  margin-top: 0.2rem;
-}
-
-/* Botones (10% Verde Acento + 30% Azul Marino) */
-.btn {
-  background: var(--accent);
-  color: var(--on-accent);
-  border: 2px solid var(--accent);
-  border-radius: var(--radius-md);
-  padding: 0.72rem 1.3rem;
-  font: inherit;
-  font-weight: 700;
-  font-size: 0.98rem;
-  cursor: pointer;
-  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.22);
-  transition: transform 0.15s ease, filter 0.2s ease, box-shadow 0.2s ease;
-}
-.btn:hover:not(:disabled) {
-  filter: brightness(0.95);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(13, 148, 136, 0.32);
-}
-.btn:disabled {
-  background: #CBD5E1;
-  border-color: #CBD5E1;
-  color: #64748B;
-  box-shadow: none;
-  cursor: not-allowed;
-}
-body.hc .btn { box-shadow: none; }
-
-.btn-alt {
-  background: var(--surface);
-  color: var(--navy);
-  border: 2px solid var(--navy);
-  border-radius: var(--radius-md);
-  padding: 0.62rem 1rem;
-  font: inherit;
-  font-weight: 700;
-  font-size: 0.92rem;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: all 0.2s ease;
-}
-.btn-alt:hover { background: var(--navy); color: var(--on-navy); }
-body.hc .btn-alt { color: #FFFFFF; border-color: #FFFFFF; }
-
-.btn-danger {
-  background: var(--danger-soft);
-  color: var(--danger-text);
-  border: 2px solid var(--danger-border);
-  border-radius: var(--radius-md);
-  padding: 0.65rem 1.1rem;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-.btn-danger:hover {
-  background: var(--danger-border);
-  color: #FFFFFF;
-}
-
-.btn-link {
-  background: none;
-  border: none;
-  color: var(--navy);
-  font: inherit;
-  font-size: 0.88rem;
-  font-weight: 700;
-  text-decoration: underline;
-  cursor: pointer;
-  padding: 0.2rem 0.4rem;
-}
-.btn-link:hover { color: var(--accent); }
-body.hc .btn-link { color: #2DD4BF; }
-
-/* Etiquetas y Badges */
-.tag-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.75rem;
-  font-weight: 800;
-  background: var(--accent-soft);
-  border: 1.5px solid var(--accent);
-  color: var(--navy);
-  border-radius: 999px;
-  padding: 0.15rem 0.65rem;
-  vertical-align: middle;
-}
-body.hc .tag-pill { color: #FFFFFF; background: #000000; }
-
-.badge-live {
-  background: var(--accent-soft);
-  color: var(--accent);
-  border: 1px solid var(--accent);
-  font-size: 0.78rem;
-  font-weight: 700;
-  padding: 0.2rem 0.65rem;
-  border-radius: 999px;
-}
-
-.badge {
-  display: inline-block;
-  background: var(--bg);
-  border: 1px solid var(--navy);
-  color: var(--navy);
-  border-radius: 6px;
-  padding: 0.15rem 0.55rem;
-  font-size: 0.82rem;
-  font-weight: 700;
-  margin-right: 0.35rem;
-  margin-bottom: 0.25rem;
-}
-body.hc .badge { color: #FFFFFF; border-color: #FFFFFF; }
-
-.status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.22rem 0.65rem;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 700;
-}
-.status-ok { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
-.status-warn { background: var(--warn-soft); color: var(--warn-text); border: 1px solid #F59E0B; }
-.status-off { background: var(--danger-soft); color: var(--danger-text); border: 1px solid var(--danger-border); }
-
-/* Lista de Administración Municipal (Pantalla 1) */
-.admin-list { list-style: none; padding: 0; margin: 0.6rem 0 0; display: flex; flex-direction: column; gap: 0.6rem; }
-.admin-item {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.8rem 1rem;
-  background: var(--bg);
-  border: 1.5px solid var(--line);
-  border-radius: var(--radius-md);
-}
-.admin-item-info strong { display: block; color: var(--navy); font-size: 0.98rem; }
-body.hc .admin-item-info strong { color: #FFFFFF; }
-
-.rules-edit-list { list-style: none; padding: 0; margin: 0.6rem 0 0; display: flex; flex-direction: column; gap: 0.5rem; }
-.rules-edit-list li {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.75rem;
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--navy);
-  padding: 0.6rem 0.85rem;
-  border-radius: var(--radius-sm);
-  font-size: 0.92rem;
-}
-
-/* Estadísticas de Frecuencia (Pantalla 1) */
-.stats-bars { display: flex; flex-direction: column; gap: 0.9rem; margin-top: 0.8rem; }
-.stat-row-head { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 600; margin-bottom: 0.25rem; }
-.progress {
-  height: 12px;
-  background: var(--line);
-  border-radius: 999px;
-  overflow: hidden;
-}
-.progress span {
-  display: block;
-  height: 100%;
-  background: var(--accent);
-  border-radius: 999px;
-  transition: width 0.4s ease;
-}
-
-/* Lista y Detalle de Espacios (Pantalla 2 - Vecinos) */
-.spacelist { list-style: none; padding: 0; margin: 0.6rem 0 0; }
-.spacelist button {
-  width: 100%;
-  text-align: left;
-  background: var(--surface);
-  color: var(--text);
-  border: 1.5px solid var(--line);
-  border-radius: var(--radius-md);
-  padding: 0.8rem 0.95rem;
-  margin-bottom: 0.55rem;
-  font: inherit;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-.spacelist button:hover {
-  border-color: var(--navy);
-  background: var(--bg);
-  transform: translateX(3px);
-}
-.spacelist button[aria-current="true"] {
-  border: 2px solid var(--navy);
-  background: var(--navy-soft);
-}
-body.hc .spacelist button[aria-current="true"] { background: #222222; border-color: #FFFFFF; }
-
-.space-btn-title { display: block; font-weight: 700; font-size: 0.95rem; margin-bottom: 0.2rem; }
-.space-btn-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: var(--muted); }
-
-.rules-view-list { list-style: none; padding: 0; margin: 0.5rem 0 1rem; }
-.rules-view-list li {
-  padding: 0.55rem 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 0.94rem;
-}
-.rules-view-list li:last-child { border-bottom: none; }
-
-.receipt {
-  background: var(--accent-soft);
-  border: 2px solid var(--accent);
-  border-radius: var(--radius-md);
-  padding: 1rem 1.2rem;
-  margin-top: 1.1rem;
-  animation: fadeSlideIn 0.25s ease-out;
-}
-
-.alert-banner {
-  background: var(--danger-soft);
-  border: 1.5px solid var(--danger-border);
-  color: var(--danger-text);
-  border-radius: var(--radius-md);
-  padding: 0.9rem 1rem;
-  margin: 0.85rem 0;
-  font-weight: 600;
-}
-
-.visit-steps { padding-left: 1.25rem; margin: 0.6rem 0; }
-.visit-steps li { margin-bottom: 0.65rem; font-size: 0.92rem; }
-
-.notices-box { display: flex; flex-direction: column; gap: 0.55rem; }
-.notice-item {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--accent);
-  border-radius: var(--radius-sm);
-  padding: 0.6rem 0.8rem;
-  font-size: 0.86rem;
-}
-
-/* Pantalla 3: Encargados de Espacios */
-.enc-selector-bar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-}
-.enc-select-control { min-width: 280px; flex: 0 1 360px; }
-
-.enc-summary-strip {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  padding: 0.75rem 1rem;
-}
-
-.tags-cloud {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  min-height: 38px;
-  padding: 0.5rem;
-  background: var(--bg);
-  border: 1px dashed var(--line);
-  border-radius: var(--radius-md);
-}
-
-.tag-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  background: var(--navy);
-  color: var(--on-navy);
-  padding: 0.28rem 0.7rem;
-  border-radius: 999px;
-  font-size: 0.84rem;
-  font-weight: 600;
-}
-.tag-chip button {
-  background: none;
-  border: none;
-  color: inherit;
-  font-weight: 800;
-  cursor: pointer;
-  padding: 0 0.15rem;
-  font-size: 1rem;
-  line-height: 1;
-}
-
-.quick-tags-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: 0.4rem;
-}
-
-.chip-btn {
-  background: var(--surface);
-  border: 1.5px solid var(--accent);
-  color: var(--navy);
-  border-radius: 999px;
-  padding: 0.25rem 0.65rem;
-  font: inherit;
-  font-size: 0.8rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-.chip-btn:hover { background: var(--accent); color: var(--on-accent); }
-
-/* Chats Operativos */
-.chat-layout {
-  display: grid;
-  grid-template-columns: 200px 1fr;
-  gap: 0.85rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  background: var(--bg);
-  padding: 0.75rem;
-}
-@media(max-width: 650px) { .chat-layout { grid-template-columns: 1fr; } }
-
-.chat-rooms {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-.chat-room-btn {
-  text-align: left;
-  background: var(--surface);
-  border: 1.5px solid var(--line);
-  border-radius: var(--radius-sm);
-  padding: 0.55rem 0.7rem;
-  font: inherit;
-  font-size: 0.85rem;
-  cursor: pointer;
-}
-.chat-room-btn[aria-selected="true"] {
-  border-color: var(--navy);
-  background: var(--navy-soft);
-  font-weight: 700;
-}
-
-.chat-window {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  padding: 0.75rem;
-  display: flex;
-  flex-direction: column;
-}
-.chat-window-head {
-  font-weight: 700;
-  font-size: 0.92rem;
-  color: var(--navy);
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 0.6rem;
-}
-body.hc .chat-window-head { color: #FFFFFF; }
-
-.chat-messages {
-  max-height: 220px;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  padding-right: 0.25rem;
-  margin-bottom: 0.5rem;
-}
-.msg-bubble {
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 0.5rem 0.75rem;
-  font-size: 0.88rem;
-}
-.msg-bubble.enc {
-  background: var(--accent-soft);
-  border-color: var(--accent);
-}
-.msg-meta {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: var(--muted);
-  margin-bottom: 0.15rem;
-}
-
-/* Pie de página */
-.footer {
-  background: var(--surface);
-  border-top: 1px solid var(--line);
-  text-align: center;
-  padding: 1.2rem 1rem;
-  font-size: 0.88rem;
-  color: var(--muted);
-}
-
-/* Notificaciones Toast */
-.toast {
-  position: fixed;
-  bottom: 1.5rem;
-  left: 50%;
-  transform: translate(-50%, 150%);
-  background: var(--navy);
-  color: var(--on-navy);
-  border: 2px solid var(--surface);
-  padding: 0.85rem 1.45rem;
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-md);
-  font-weight: 600;
-  max-width: 90vw;
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  z-index: 40;
-}
-.toast.show { transform: translate(-50%, 0); }
-
-@media(prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; animation: none !important; }
-  html { scroll-behavior: auto; }
-}
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* ---------- Toast (Retroalimentación inmediata) ---------- */
+  let tt;
+  function toast(msg) {
+    const t = $('#toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(tt);
+    tt = setTimeout(() => t.classList.remove('show'), 3800);
+  }
+
+  /* ---------- Accesibilidad Global (Tamaño de letra y Alto Contraste) ---------- */
+  let fs = 0;
+  $('#btn-font')?.addEventListener('click', () => {
+    fs = (fs + 1) % 4;
+    document.documentElement.className = fs ? 'fs' + fs : '';
+    toast(fs ? `Texto aumentado (nivel ${fs} de 3)` : 'Texto en tamaño normal');
+  });
+
+  $('#btn-contrast')?.addEventListener('click', e => {
+    const on = document.body.classList.toggle('hc');
+    e.currentTarget.setAttribute('aria-pressed', on);
+    toast(on ? 'Modo alto contraste activado' : 'Modo alto contraste desactivado');
+  });
+
+  /* ---------- Navegación entre vistas (Tabs accesibles WAI-ARIA) ---------- */
+  const tabs = $$('[role=tab]');
+  function showView(n) {
+    tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.view === String(n)));
+    $$('.view').forEach(v => {
+      const on = v.id === 'view-' + n;
+      v.hidden = !on;
+      v.classList.toggle('active', on);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => showView(t.dataset.view));
+    t.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const j = (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+        tabs[j].focus();
+        showView(tabs[j].dataset.view);
+      }
+    });
+  });
+
+  /* ---------- Estado Compartido de Espacios Públicos ---------- */
+  const spaces = [
+    {
+      id: 1,
+      title: 'Parque Zonal Huiracocha',
+      tipo: 'Parque Zonal',
+      capacidad: 120,
+      ocupados: 78,
+      status: 'activo', // 'activo' | 'deshabilitado' | 'cancelado'
+      cancelReason: '',
+      horario: '06:00 a. m. – 09:00 p. m.',
+      visitasSemana: 1420,
+      franjaPico: 'Tarde (4:00 p. m. – 7:00 p. m.)',
+      reglas: [
+        'Mantener a las mascotas con correa en las áreas verdes.',
+        'Prohibido encender fogatas o parrillas fuera de la zona autorizada.',
+        'Respetar la señalización de los senderos peatonales.'
+      ],
+      etiquetas: ['Zona familiar', 'Áreas verdes cuidadas', 'Seguridad municipal']
+    },
+    {
+      id: 2,
+      title: 'Complejo Deportivo Costa Verde',
+      tipo: 'Espacio Deportivo',
+      capacidad: 40,
+      ocupados: 32,
+      status: 'activo',
+      cancelReason: '',
+      horario: '07:00 a. m. – 10:00 p. m.',
+      visitasSemana: 980,
+      franjaPico: 'Noche (6:00 p. m. – 9:00 p. m.)',
+      reglas: [
+        'Uso obligatorio de zapatillas deportivas adecuadas para grass sintético.',
+        'Tiempo máximo de uso por turno: 90 minutos.',
+        'Prohibido el ingreso con botellas de vidrio.'
+      ],
+      etiquetas: ['Iluminación óptima', 'Cancha disponible']
+    },
+    {
+      id: 3,
+      title: 'Ciclovía Av. Arequipa — Tramo Central',
+      tipo: 'Ruta de Ciclovía',
+      capacidad: 200,
+      ocupados: 95,
+      status: 'activo',
+      cancelReason: '',
+      horario: '24 horas (Ciclovía recreativa domingos 7 a. m. – 1 p. m.)',
+      visitasSemana: 2150,
+      franjaPico: 'Mañana (7:00 a. m. – 10:00 a. m.)',
+      reglas: [
+        'Uso obligatorio de casco y luces reflectantes en horario nocturno.',
+        'Velocidad máxima permitida: 25 km/h.',
+        'Ceder el paso en los cruces peatonales semaforizados.'
+      ],
+      etiquetas: ['Ruta despejada', 'Hidratación disponible']
+    },
+    {
+      id: 4,
+      title: 'Biohuerto y Área Verde El Olivar',
+      tipo: 'Área Verde',
+      capacidad: 35,
+      ocupados: 35,
+      status: 'activo',
+      cancelReason: '',
+      horario: '08:00 a. m. – 06:00 p. m.',
+      visitasSemana: 540,
+      franjaPico: 'Mañana (9:00 a. m. – 12:00 m.)',
+      reglas: [
+        'No pisar las parcelas de cultivo comunitario.',
+        'Depositar residuos en los tachos de reciclaje diferenciados.'
+      ],
+      etiquetas: ['Aforo completo', 'Taller comunitario']
+    }
+  ];
+
+  // Chats creados por los encargados de espacios
+  const chats = [
+    {
+      id: 101,
+      spaceId: 3,
+      title: 'Ruta Ciclovía Central — En vivo',
+      messages: [
+        { author: 'Encargado Luis M.', role: 'enc', time: '08:15 a. m.', text: 'Tramo entre cuadras 10 y 28 completamente despejado y señalizado.' },
+        { author: 'Vecina Carla R.', role: 'vec', time: '08:22 a. m.', text: '¡Gracias! ¿El punto de hidratación de la cuadra 15 ya está abierto?' },
+        { author: 'Encargado Luis M.', role: 'enc', time: '08:25 a. m.', text: 'Sí, operativo hasta la 1:00 p. m. con taller mecánico gratuito.' }
+      ]
+    },
+    {
+      id: 102,
+      spaceId: 2,
+      title: 'Turnos Cancha Sintética N° 1',
+      messages: [
+        { author: 'Encargada Ana P.', role: 'enc', time: '05:30 p. m.', text: 'Recordamos traer documento de reserva para el ingreso puntual al turno noche.' }
+      ]
+    }
+  ];
+
+  const neighborReservations = new Map(); // spaceId -> { code, slot }
+  let selectedNeighborSpace = spaces[0];
+  let selectedMuniRuleSpaceId = spaces[0].id;
+  let selectedEncSpaceId = spaces[0].id;
+  let activeChatId = chats[0].id;
+
+  /* ---------- Utilidades de estado ---------- */
+  function getSpaceById(id) {
+    return spaces.find(s => s.id === Number(id)) || spaces[0];
+  }
+
+  function getFreeSlots(s) {
+    return Math.max(0, s.capacidad - s.ocupados);
+  }
+
+  function getAvailabilityInfo(s) {
+    if (s.status === 'deshabilitado') {
+      return { label: 'Deshabilitado por Municipalidad', cls: 'status-off', canBook: false };
+    }
+    if (s.status === 'cancelado') {
+      return { label: 'Cancelado por encargado', cls: 'status-off', canBook: false };
+    }
+    const free = getFreeSlots(s);
+    if (free === 0) {
+      return { label: 'Sin cupos (0 libres)', cls: 'status-warn', canBook: false };
+    }
+    return { label: `Disponible (${free}/${s.capacidad} cupos)`, cls: 'status-ok', canBook: true };
+  }
+
+  /* ========================================================================= */
+  /* PANTALLA 1: MUNICIPALIDAD                                                 */
+  /* ========================================================================= */
+  function renderMunicipalView() {
+    // 1. KPIs
+    const totalVisits = spaces.reduce((acc, s) => acc + s.visitasSemana, 0);
+    const activeCount = spaces.filter(s => s.status === 'activo').length;
+    const topSpace = [...spaces].sort((a, b) => b.visitasSemana - a.visitasSemana)[0];
+
+    $('#kpi-total-visits').textContent = totalVisits.toLocaleString();
+    $('#kpi-active-spaces').textContent = `${activeCount} / ${spaces.length}`;
+    if (topSpace) {
+      $('#kpi-top-space').textContent = topSpace.title;
+      $('#kpi-top-peak').textContent = `Franja pico: ${topSpace.franjaPico}`;
+    }
+
+    // 2. Lista de espacios para lanzar / habilitar / deshabilitar
+    const ul = $('#muni-space-list');
+    ul.innerHTML = spaces.map(s => {
+      const isEnabled = s.status === 'activo';
+      const statusBadge = s.status === 'activo'
+        ? '<span class="status-pill status-ok">Habilitado</span>'
+        : s.status === 'cancelado'
+          ? '<span class="status-pill status-warn">Cancelado en campo</span>'
+          : '<span class="status-pill status-off">Deshabilitado</span>';
+
+      return `
+        <li class="admin-item">
+          <div class="admin-item-info">
+            <strong>${s.title}</strong>
+            <span class="small muted">${s.tipo} · Aforo: ${s.capacidad} · ${statusBadge}</span>
+          </div>
+          <button type="button" class="${isEnabled ? 'btn-danger' : 'btn'}" data-toggle-space="${s.id}">
+            ${isEnabled ? 'Deshabilitar espacio' : 'Habilitar espacio'}
+          </button>
+        </li>
+      `;
+    }).join('');
+
+    $$('[data-toggle-space]', ul).forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sp = getSpaceById(btn.dataset.toggleSpace);
+        if (sp.status === 'activo') {
+          sp.status = 'deshabilitado';
+          toast(`Espacio "${sp.title}" deshabilitado en el portal vecinal.`);
+        } else {
+          sp.status = 'activo';
+          sp.cancelReason = '';
+          toast(`Espacio "${sp.title}" habilitado y visible para vecinos.`);
+        }
+        syncAllViews();
+      });
+    });
+
+    // 3. Selector y lista de reglas por espacio
+    const ruleSelect = $('#muni-rule-space');
+    ruleSelect.innerHTML = spaces.map(s =>
+      `<option value="${s.id}" ${s.id === selectedMuniRuleSpaceId ? 'selected' : ''}>${s.title} (${s.tipo})</option>`
+    ).join('');
+
+    const currentRuleSpace = getSpaceById(selectedMuniRuleSpaceId);
+    const rulesList = $('#muni-rules-list');
+    rulesList.innerHTML = currentRuleSpace.reglas.length
+      ? currentRuleSpace.reglas.map((r, idx) => `
+          <li>
+            <span>${r}</span>
+            <button type="button" class="btn-link" data-del-rule="${idx}" aria-label="Eliminar regla">Quitar</button>
+          </li>
+        `).join('')
+      : '<li class="muted">Aún no hay reglas registradas para este espacio.</li>';
+
+    $$('[data-del-rule]', rulesList).forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.delRule);
+        currentRuleSpace.reglas.splice(idx, 1);
+        toast('Regla eliminada del espacio.');
+        syncAllViews();
+      });
+    });
+
+    // 4. Estadísticas de frecuencia de visitantes
+    const maxVisits = Math.max(...spaces.map(s => s.visitasSemana), 1);
+    $('#muni-stats-bars').innerHTML = [...spaces]
+      .sort((a, b) => b.visitasSemana - a.visitasSemana)
+      .map(s => {
+        const pct = Math.round((s.visitasSemana / maxVisits) * 100);
+        return `
+          <div>
+            <div class="stat-row-head">
+              <span>${s.title}</span>
+              <span>${s.visitasSemana.toLocaleString()} visitas/sem</span>
+            </div>
+            <div class="progress" role="progressbar" aria-label="Frecuencia de ${s.title}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}">
+              <span style="width: ${pct}%"></span>
+            </div>
+            <div class="small muted mt-05">Mayor afluencia: ${s.franjaPico}</div>
+          </div>
+        `;
+      }).join('');
+  }
+
+  // Eventos Pantalla 1
+  $('#muni-rule-space')?.addEventListener('change', e => {
+    selectedMuniRuleSpaceId = Number(e.target.value);
+    renderMunicipalView();
+  });
+
+  $('#form-add-rule')?.addEventListener('submit', e => {
+    e.preventDefault();
+    const input = $('#input-new-rule');
+    const val = input.value.trim();
+    if (!val) return;
+    const sp = getSpaceById(selectedMuniRuleSpaceId);
+    sp.reglas.push(val);
+    input.value = '';
+    toast(`Nueva regla añadida a "${sp.title}".`);
+    syncAllViews();
+  });
+
+  $('#form-new-space')?.addEventListener('submit', e => {
+    e.preventDefault();
+    const title = $('#new-title').value.trim();
+    const tipo = $('#new-type').value;
+    const capacidad = Math.max(10, Number($('#new-capacity').value) || 50);
+    const horario = $('#new-schedule').value.trim();
+    const rule = $('#new-rule').value.trim();
+
+    if (!title || !rule) return;
+
+    const newSpace = {
+      id: Date.now(),
+      title,
+      tipo,
+      capacidad,
+      ocupados: 0,
+      status: 'activo',
+      cancelReason: '',
+      horario,
+      visitasSemana: 120,
+      franjaPico: 'Tarde (4:00 p. m. – 6:00 p. m.)',
+      reglas: [rule],
+      etiquetas: ['Nuevo espacio municipal', 'Disponible']
+    };
+
+    spaces.unshift(newSpace);
+    selectedMuniRuleSpaceId = newSpace.id;
+    selectedNeighborSpace = newSpace;
+    selectedEncSpaceId = newSpace.id;
+
+    e.target.reset();
+    $('#new-capacity').value = 60;
+    $('#new-schedule').value = '06:00 a. m. – 08:00 p. m.';
+    toast(`Espacio "${title}" lanzado y publicado para los vecinos.`);
+    syncAllViews();
+  });
+
+  /* ========================================================================= */
+  /* PANTALLA 2: VECINOS                                                       */
+  /* ========================================================================= */
+  function filteredSpaces() {
+    const tipo = $('#v-tipo').value;
+    const estado = $('#v-estado').value;
+    const minFree = Number($('#v-cupos').value);
+
+    return spaces.filter(s => {
+      const info = getAvailabilityInfo(s);
+      const free = getFreeSlots(s);
+      if (tipo && s.tipo !== tipo) return false;
+      if (estado === 'disponibles' && !info.canBook) return false;
+      if (free < minFree) return false;
+      return true;
+    });
+  }
+
+  function renderNeighborView() {
+    const list = filteredSpaces();
+    const ul = $('#v-space-list');
+
+    if (!list.includes(selectedNeighborSpace)) {
+      selectedNeighborSpace = list[0] || null;
+    }
+
+    ul.innerHTML = list.length
+      ? ''
+      : '<li class="muted small">No hay espacios que coincidan con los filtros. Presiona "Limpiar".</li>';
+
+    list.forEach(s => {
+      const li = document.createElement('li');
+      const btn = document.createElement('button');
+      const info = getAvailabilityInfo(s);
+      const hasRes = neighborReservations.has(s.id);
+
+      btn.type = 'button';
+      if (s === selectedNeighborSpace) btn.setAttribute('aria-current', 'true');
+
+      btn.innerHTML = `
+        <span class="space-btn-title">${s.title}${hasRes ? ' ✔' : ''}</span>
+        <span class="space-btn-meta">
+          <span>${s.tipo}</span>
+          <span class="status-pill ${info.cls}">${info.label}</span>
+        </span>
+      `;
+      btn.onclick = () => {
+        selectedNeighborSpace = s;
+        renderNeighborView();
+      };
+      li.appendChild(btn);
+      ul.appendChild(li);
+    });
+
+    renderNeighborDetail();
+    renderNeighborNotices();
+  }
+
+  function renderNeighborDetail() {
+    const container = $('#v-space-detail');
+    if (!selectedNeighborSpace) {
+      container.innerHTML = '<p class="muted">Selecciona otros filtros o presiona "Limpiar" para explorar los espacios disponibles.</p>';
+      return;
+    }
+
+    const s = selectedNeighborSpace;
+    const info = getAvailabilityInfo(s);
+    const reservation = neighborReservations.get(s.id);
+
+    container.innerHTML = `
+      <div class="card-head">
+        <h2>${s.title}</h2>
+        <span class="status-pill ${info.cls}">${info.label}</span>
+      </div>
+
+      <p>
+        <span class="badge">${s.tipo}</span>
+        <span class="badge">🕒 ${s.horario}</span>
+        <span class="badge">👥 Aforo: ${s.ocupados}/${s.capacidad}</span>
+      </p>
+
+      ${s.status === 'cancelado' ? `
+        <div class="alert-banner" role="alert">
+          ⚠️ Espacio cancelado temporalmente por el encargado.<br>
+          Motivo: ${s.cancelReason || 'Mantenimiento operativo'}
+        </div>
+      ` : ''}
+
+      ${s.status === 'deshabilitado' ? `
+        <div class="alert-banner" role="alert">
+          ⛔ Este espacio se encuentra deshabilitado temporalmente por la Municipalidad.
+        </div>
+      ` : ''}
+
+      ${s.etiquetas.length ? `
+        <div class="mt-05">
+          <span class="small bold muted">Estado en vivo del encargado:</span><br>
+          ${s.etiquetas.map(t => `<span class="tag-pill mt-05">#${t}</span>`).join(' ')}
+        </div>
+      ` : ''}
+
+      <h3>Reglas y restricciones municipales</h3>
+      <ul class="rules-view-list">
+        ${s.reglas.map(r => `<li>📌 ${r}</li>`).join('')}
+      </ul>
+
+      <div class="sub-box">
+        <div class="field">
+          <label for="v-slot-select">Elige tu horario de visita</label>
+          <select id="v-slot-select" ${!info.canBook || reservation ? 'disabled' : ''}>
+            <option value="Mañana (08:00 a. m. – 10:00 a. m.)">Mañana (08:00 a. m. – 10:00 a. m.)</option>
+            <option value="Mediodía (12:00 m. – 02:00 p. m.)">Mediodía (12:00 m. – 02:00 p. m.)</option>
+            <option value="Tarde (04:00 p. m. – 06:00 p. m.)">Tarde (04:00 p. m. – 06:00 p. m.)</option>
+            <option value="Noche (07:00 p. m. – 09:00 p. m.)">Noche (07:00 p. m. – 09:00 p. m.)</option>
+          </select>
+        </div>
+
+        <div class="inline-form">
+          <button type="button" class="btn" id="btn-book-space" ${!info.canBook || reservation ? 'disabled' : ''}>
+            ${reservation ? '✔ Reserva confirmada' : info.canBook ? 'Confirmar reserva gratuita' : 'No disponible para reserva'}
+          </button>
+          ${reservation ? `<button type="button" class="btn-link" id="btn-cancel-book">Cancelar reserva</button>` : ''}
+        </div>
+      </div>
+
+      <div aria-live="polite">
+        ${reservation ? `
+          <div class="receipt">
+            <strong>✅ ¡Reserva confirmada con éxito!</strong><br>
+            Espacio: <strong>${s.title}</strong><br>
+            Horario reservado: <strong>${reservation.slot}</strong><br>
+            Código de ingreso: <strong>${reservation.code}</strong>
+          </div>
+        ` : ''}
+      </div>
+    `;
+
+    $('#btn-book-space')?.addEventListener('click', () => {
+      if (!info.canBook || neighborReservations.has(s.id)) return;
+      const slot = $('#v-slot-select').value;
+      const code = 'CP-' + Math.floor(100000 + Math.random() * 900000);
+      neighborReservations.set(s.id, { code, slot });
+      s.ocupados = Math.min(s.capacidad, s.ocupados + 1);
+      s.visitasSemana += 1;
+      toast(`Reserva confirmada para ${s.title}. Código: ${code}`);
+      syncAllViews();
+    });
+
+    $('#btn-cancel-book')?.addEventListener('click', () => {
+      neighborReservations.delete(s.id);
+      s.ocupados = Math.max(0, s.ocupados - 1);
+      toast('Reserva cancelada. Tu cupo ha sido liberado.');
+      syncAllViews();
+    });
+  }
+
+  function renderNeighborNotices() {
+    const latestMsgs = chats.flatMap(c => {
+      const sp = getSpaceById(c.spaceId);
+      return c.messages.slice(-1).map(m => ({
+        spaceTitle: sp.title,
+        author: m.author,
+        text: m.text,
+        time: m.time
+      }));
+    }).slice(0, 3);
+
+    $('#v-live-notices').innerHTML = latestMsgs.map(n => `
+      <div class="notice-item">
+        <strong>${n.spaceTitle}</strong> · <span class="muted">${n.time}</span><br>
+        <span>${n.text}</span>
+      </div>
+    `).join('');
+  }
+
+  // Eventos Pantalla 2
+  ['v-tipo', 'v-estado', 'v-cupos'].forEach(id => {
+    $('#' + id)?.addEventListener('input', () => {
+      $('#v-cupos-out').textContent = $('#v-cupos').value;
+      renderNeighborView();
+    });
+  });
+
+  $('#v-reset')?.addEventListener('click', () => {
+    $('#v-tipo').value = '';
+    $('#v-estado').value = 'disponibles';
+    $('#v-cupos').value = 0;
+    $('#v-cupos-out').textContent = '0';
+    renderNeighborView();
+    toast('Filtros de espacios restablecidos');
+  });
+
+  /* ========================================================================= */
+  /* PANTALLA 3: ENCARGADOS DE ESPACIOS                                        */
+  /* ========================================================================= */
+  function renderEncargadoView() {
+    const select = $('#enc-space-select');
+    select.innerHTML = spaces.map(s =>
+      `<option value="${s.id}" ${s.id === selectedEncSpaceId ? 'selected' : ''}>${s.title} — ${s.tipo}</option>`
+    ).join('');
+
+    const sp = getSpaceById(selectedEncSpaceId);
+    const info = getAvailabilityInfo(sp);
+
+    // Resumen superior del espacio
+    $('#enc-space-summary').innerHTML = `
+      <span class="status-pill ${info.cls}">${info.label}</span>
+      <span class="badge">🕒 ${sp.horario}</span>
+      <span class="badge">👥 Ocupación: ${sp.ocupados} / ${sp.capacidad}</span>
+      <span class="badge">📋 ${sp.reglas.length} reglas activas</span>
+    `;
+
+    // Etiquetas activas del espacio
+    const tagsCloud = $('#enc-active-tags');
+    tagsCloud.innerHTML = sp.etiquetas.length
+      ? sp.etiquetas.map((tag, idx) => `
+          <span class="tag-chip">
+            #${tag}
+            <button type="button" data-remove-tag="${idx}" aria-label="Quitar etiqueta ${tag}">×</button>
+          </span>
+        `).join('')
+      : '<span class="muted small">Sin etiquetas asignadas. Usa las etiquetas rápidas o agrega una personalizada.</span>';
+
+    $$('[data-remove-tag]', tagsCloud).forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.removeTag);
+        const removed = sp.etiquetas.splice(idx, 1);
+        toast(`Etiqueta "#${removed[0]}" eliminada.`);
+        syncAllViews();
+      });
+    });
+
+    // Controles de Cancelación / Reactivación del espacio
+    const cancelBox = $('#enc-cancel-controls');
+    if (sp.status === 'cancelado') {
+      cancelBox.innerHTML = `
+        <div class="alert-banner">
+          <strong>Espacio actualmente cancelado</strong><br>
+          Motivo registrado: ${sp.cancelReason}
+        </div>
+        <button type="button" class="btn" id="btn-reopen-space">Reactivar y abrir espacio nuevamente</button>
+      `;
+      $('#btn-reopen-space')?.addEventListener('click', () => {
+        sp.status = 'activo';
+        sp.cancelReason = '';
+        toast(`Espacio "${sp.title}" reactivado para los vecinos.`);
+        syncAllViews();
+      });
+    } else {
+      cancelBox.innerHTML = `
+        <div class="field">
+          <label for="cancel-reason-select">Motivo de cancelación temporal</label>
+          <select id="cancel-reason-select">
+            <option value="Mantenimiento preventivo de instalaciones">Mantenimiento preventivo de instalaciones</option>
+            <option value="Condiciones climáticas adversas / piso resbaladizo">Condiciones climáticas adversas / piso resbaladizo</option>
+            <option value="Evento oficial o jornada comunitaria programada">Evento oficial o jornada comunitaria programada</option>
+            <option value="Revisión de seguridad e iluminación">Revisión de seguridad e iluminación</option>
+          </select>
+        </div>
+        <button type="button" class="btn-danger" id="btn-cancel-space">Cancelar espacio</button>
+      `;
+      $('#btn-cancel-space')?.addEventListener('click', () => {
+        const reason = $('#cancel-reason-select').value;
+        sp.status = 'cancelado';
+        sp.cancelReason = reason;
+        toast(`Espacio "${sp.title}" cancelado. Se notificó en el portal vecinal.`);
+        syncAllViews();
+      });
+    }
+
+    // Chats operativos
+    renderChats();
+  }
+
+  function renderChats() {
+    $('#chat-count-badge').textContent = `${chats.length} ${chats.length === 1 ? 'sala' : 'salas'}`;
+
+    const chatList = $('#enc-chat-list');
+    if (!chats.some(c => c.id === activeChatId) && chats.length) {
+      activeChatId = chats[0].id;
+    }
+
+    chatList.innerHTML = chats.map(c => {
+      const sp = getSpaceById(c.spaceId);
+      const selected = c.id === activeChatId;
+      return `
+        <button type="button" class="chat-room-btn" role="tab" aria-selected="${selected}" data-chat-id="${c.id}">
+          <div>${c.title}</div>
+          <div class="muted" style="font-size:0.75rem;">${sp.title}</div>
+        </button>
+      `;
+    }).join('');
+
+    $$('[data-chat-id]', chatList).forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeChatId = Number(btn.dataset.chatId);
+        renderChats();
+      });
+    });
+
+    const activeChat = chats.find(c => c.id === activeChatId);
+    const msgContainer = $('#chat-messages');
+
+    if (!activeChat) {
+      $('#chat-active-header').textContent = 'Crea una sala de chat para comenzar';
+      msgContainer.innerHTML = '<p class="muted small">No hay mensajes aún.</p>';
+      return;
+    }
+
+    const sp = getSpaceById(activeChat.spaceId);
+    $('#chat-active-header').textContent = `${activeChat.title} (${sp.title})`;
+    msgContainer.innerHTML = activeChat.messages.map(m => `
+      <div class="msg-bubble ${m.role === 'enc' ? 'enc' : ''}">
+        <div class="msg-meta">
+          <span>${m.author}</span>
+          <span>${m.time}</span>
+        </div>
+        <div>${m.text}</div>
+      </div>
+    `).join('');
+    msgContainer.scrollTop = msgContainer.scrollHeight;
+  }
+
+  // Eventos Pantalla 3
+  $('#enc-space-select')?.addEventListener('change', e => {
+    selectedEncSpaceId = Number(e.target.value);
+    renderEncargadoView();
+  });
+
+  $$('#enc-quick-tags .chip-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const sp = getSpaceById(selectedEncSpaceId);
+      const tag = btn.dataset.tag;
+      if (!sp.etiquetas.includes(tag)) {
+        sp.etiquetas.push(tag);
+        toast(`Etiqueta "#${tag}" añadida a ${sp.title}.`);
+        syncAllViews();
+      } else {
+        toast(`La etiqueta "#${tag}" ya está activa en este espacio.`);
+      }
+    });
+  });
+
+  $('#form-add-tag')?.addEventListener('submit', e => {
+    e.preventDefault();
+    const input = $('#input-new-tag');
+    const tag = input.value.trim().replace(/^#/, '');
+    if (!tag) return;
+    const sp = getSpaceById(selectedEncSpaceId);
+    if (!sp.etiquetas.includes(tag)) {
+      sp.etiquetas.push(tag);
+      toast(`Etiqueta "#${tag}" publicada en ${sp.title}.`);
+      syncAllViews();
+    }
+    input.value = '';
+  });
+
+  $('#form-create-chat')?.addEventListener('submit', e => {
+    e.preventDefault();
+    const input = $('#new-chat-title');
+    const title = input.value.trim();
+    if (!title) return;
+    const sp = getSpaceById(selectedEncSpaceId);
+    const newChat = {
+      id: Date.now(),
+      spaceId: sp.id,
+      title,
+      messages: [
+        {
+          author: 'Encargado de Turno',
+          role: 'enc',
+          time: 'Ahora',
+          text: `Canal abierto para coordinar actividades y consultas sobre ${sp.title}.`
+        }
+      ]
+    };
+    chats.unshift(newChat);
+    activeChatId = newChat.id;
+    input.value = '';
+    toast(`Chat "${title}" creado para ${sp.title}.`);
+    syncAllViews();
+  });
+
+  $('#form-send-msg')?.addEventListener('submit', e => {
+    e.preventDefault();
+    const input = $('#chat-msg-input');
+    const text = input.value.trim();
+    if (!text) return;
+    const activeChat = chats.find(c => c.id === activeChatId);
+    if (!activeChat) return;
+
+    const now = new Date();
+    const timeStr = now.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' });
+
+    activeChat.messages.push({
+      author: 'Encargado de Campo',
+      role: 'enc',
+      time: timeStr,
+      text
+    });
+    input.value = '';
+    toast('Aviso enviado al chat vecinal.');
+    syncAllViews();
+  });
+
+  /* ---------- Sincronización Global entre las 3 vistas ---------- */
+  function syncAllViews() {
+    renderMunicipalView();
+    renderNeighborView();
+    renderEncargadoView();
+  }
+
+  syncAllViews();
+})();
