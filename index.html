@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Conecta Empleo - Plataforma inclusiva y centrada en el usuario para el desarrollo profesional.">
-  <title>Conecta Empleo | Plataforma de Desarrollo Profesional</title>
+  <meta name="description" content="ConnecParks - Plataforma municipal para el uso activo de parques zonales, espacios deportivos, ciclovías y áreas verdes comunitarias.">
+  <title>ConnecParks | Plataforma Municipal de Espacios Públicos</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -12,311 +12,339 @@
   <!-- Enlace de salto para lectores de pantalla y navegación por teclado -->
   <a class="skip" href="#main">Saltar al contenido principal</a>
 
-  <!-- ENCABEZADO Y NAVEGACIÓN PRINCIPAL (30% Color Secundario) -->
+  <!-- ENCABEZADO Y NAVEGACIÓN PRINCIPAL (30% Azul Marino) -->
   <header class="topbar">
     <div class="brand-group">
-      <div class="brand" aria-label="Conecta Empleo">
-        Conecta Empleo <span class="brand-badge">UX/UI</span>
+      <div class="brand" aria-label="ConnecParks">
+        ConnecParks <span class="brand-badge">MUNICIPAL</span>
       </div>
-      <span class="brand-sub">Empleabilidad accesible y centrada en ti</span>
+      <span class="brand-sub">Parques zonales, deporte, ciclovías y áreas verdes</span>
     </div>
 
-    <nav aria-label="Secciones principales por perfil de usuario">
-      <ul role="tablist" class="tabs">
-        <li role="presentation">
-          <button role="tab" id="tab-1" aria-controls="view-1" aria-selected="true" data-view="1">
-            1. Primer empleo
-          </button>
-        </li>
-        <li role="presentation">
-          <button role="tab" id="tab-2" aria-controls="view-2" aria-selected="false" data-view="2">
-            2. Centro de carrera
-          </button>
-        </li>
-        <li role="presentation">
-          <button role="tab" id="tab-3" aria-controls="view-3" aria-selected="false" data-view="3">
-            3. Modo accesible
-          </button>
-        </li>
-      </ul>
-    </nav>
+    <div class="topbar-right">
+      <nav aria-label="Secciones principales por rol de usuario">
+        <ul role="tablist" class="tabs">
+          <li role="presentation">
+            <button role="tab" id="tab-1" aria-controls="view-1" aria-selected="true" data-view="1">
+              1. Municipalidad
+            </button>
+          </li>
+          <li role="presentation">
+            <button role="tab" id="tab-2" aria-controls="view-2" aria-selected="false" data-view="2">
+              2. Vecinos
+            </button>
+          </li>
+          <li role="presentation">
+            <button role="tab" id="tab-3" aria-controls="view-3" aria-selected="false" data-view="3">
+              3. Encargados
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="a11y-mini" role="group" aria-label="Opciones visuales">
+        <button type="button" class="btn-top-a11y" id="btn-font" aria-label="Cambiar tamaño de letra">A+</button>
+        <button type="button" class="btn-top-a11y" id="btn-contrast" aria-pressed="false" aria-label="Alternar alto contraste">Contraste</button>
+      </div>
+    </div>
   </header>
 
   <main id="main">
 
     <!-- ===================================================================== -->
-    <!-- PANTALLA 1: ESTUDIANTES Y RECIÉN EGRESADOS                             -->
+    <!-- PANTALLA 1: MUNICIPALIDAD (Normativa, Publicación y Estadísticas)     -->
     <!-- ===================================================================== -->
     <section id="view-1" role="tabpanel" aria-labelledby="tab-1" class="view active">
       <div class="view-header">
         <div>
-          <h1>Portal junior y primer empleo</h1>
-          <p class="lead">Encuentra prácticas y puestos sin experiencia, y valida tus requisitos antes de postular.</p>
+          <h1>Gestión Municipal de Espacios Públicos</h1>
+          <p class="lead">Redacta reglamentos por espacio, habilita o deshabilita recintos y monitorea la frecuencia de visitantes.</p>
         </div>
-        <span class="hci-pill" aria-label="Principios aplicados">Prevención de errores • Reconocer antes que recordar</span>
+        <span class="hci-pill">Gobernanza abierta • Analítica en tiempo real</span>
+      </div>
+
+      <!-- KPIs de Frecuencia de Visitantes -->
+      <div class="kpi-grid" aria-label="Indicadores generales de asistencia">
+        <article class="kpi-card">
+          <span class="kpi-label">Visitantes esta semana</span>
+          <strong class="kpi-value" id="kpi-total-visits">0</strong>
+          <span class="kpi-foot">+14% respecto a la semana pasada</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Espacios habilitados</span>
+          <strong class="kpi-value" id="kpi-active-spaces">0 / 0</strong>
+          <span class="kpi-foot">Disponibles en el portal vecinal</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Recinto con mayor frecuencia</span>
+          <strong class="kpi-value kpi-sm" id="kpi-top-space">—</strong>
+          <span class="kpi-foot" id="kpi-top-peak">Franja pico: —</span>
+        </article>
+      </div>
+
+      <div class="grid2-equal">
+        <!-- Columna Izquierda: Lanzar y Deshabilitar Espacios -->
+        <section class="card" aria-labelledby="muni-launch-heading">
+          <div class="card-head">
+            <h2 id="muni-launch-heading">Lanzar y administrar espacios</h2>
+            <span class="badge-live">Sincronizado</span>
+          </div>
+          <p class="muted small">Publica nuevos espacios comunitarios o habilita/deshabilita los existentes.</p>
+
+          <form id="form-new-space" class="sub-box">
+            <h3 class="mt-0">Lanzar nuevo espacio</h3>
+            <div class="form-row">
+              <div class="field">
+                <label for="new-title">Nombre del espacio</label>
+                <input type="text" id="new-title" placeholder="Ej. Parque Zonal Sinchi Roca" required>
+              </div>
+              <div class="field">
+                <label for="new-type">Categoría</label>
+                <select id="new-type">
+                  <option value="Parque Zonal">Parque Zonal</option>
+                  <option value="Espacio Deportivo">Espacio Deportivo</option>
+                  <option value="Ruta de Ciclovía">Ruta de Ciclovía</option>
+                  <option value="Área Verde">Área Verde</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="new-capacity">Aforo máximo (personas)</label>
+                <input type="number" id="new-capacity" min="10" max="1000" value="60" required>
+              </div>
+              <div class="field">
+                <label for="new-schedule">Horario de atención</label>
+                <input type="text" id="new-schedule" value="06:00 a. m. – 08:00 p. m." required>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="new-rule">Regla principal inicial</label>
+              <input type="text" id="new-rule" placeholder="Ej. Uso obligatorio de equipamiento deportivo y respeto al horario." required>
+            </div>
+
+            <button type="submit" class="btn">Publicar y lanzar espacio</button>
+          </form>
+
+          <h3>Estado operativo de espacios registrados</h3>
+          <ul id="muni-space-list" class="admin-list" aria-label="Lista de espacios para habilitar o deshabilitar"></ul>
+        </section>
+
+        <!-- Columna Derecha: Reglas por Espacio + Estadísticas de Frecuencia -->
+        <div class="stack-col">
+          <!-- Redacción de Reglas y Restricciones -->
+          <section class="card" aria-labelledby="muni-rules-heading">
+            <h2 id="muni-rules-heading">Reglas y restricciones por espacio</h2>
+            <p class="muted small">Define normativas específicas que los vecinos verán antes de reservar.</p>
+
+            <div class="field">
+              <label for="muni-rule-space">Seleccionar espacio municipal</label>
+              <select id="muni-rule-space"></select>
+            </div>
+
+            <ul id="muni-rules-list" class="rules-edit-list" aria-label="Reglas actuales del espacio seleccionado"></ul>
+
+            <form id="form-add-rule" class="inline-form mt-1">
+              <label for="input-new-rule" class="sr">Nueva regla o restricción</label>
+              <input type="text" id="input-new-rule" placeholder="Escribe una regla o restricción..." required>
+              <button type="submit" class="btn-alt">Agregar regla</button>
+            </form>
+          </section>
+
+          <!-- Estadísticas de Frecuencia de Visitantes -->
+          <section class="card accent-top" aria-labelledby="muni-stats-heading">
+            <div class="card-head">
+              <h2 id="muni-stats-heading">Frecuencia de visitantes por espacio</h2>
+              <span class="tag-pill">Reporte semanal</span>
+            </div>
+            <p class="muted small">Afluencia acumulada y franja horaria de mayor uso ciudadano.</p>
+            <div id="muni-stats-bars" class="stats-bars"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PANTALLA 2: VECINOS (Exploración, Disponibilidad y Reserva)           -->
+    <!-- ===================================================================== -->
+    <section id="view-2" role="tabpanel" aria-labelledby="tab-2" class="view" hidden>
+      <div class="view-header">
+        <div>
+          <h1>Explora y reserva espacios en tu ciudad</h1>
+          <p class="lead">Filtra parques zonales, canchas, ciclovías y áreas verdes; revisa su disponibilidad y asegura tu ingreso.</p>
+        </div>
+        <span class="hci-pill">Antes, durante y después de tu visita</span>
       </div>
 
       <div class="grid3">
-        <!-- Columna 1: Filtros y Lista de Vacantes -->
-        <aside class="card" aria-label="Filtros de búsqueda">
+        <!-- Columna 1: Filtros y Catálogo de Espacios -->
+        <aside class="card" aria-label="Filtros de espacios públicos">
           <div class="card-head">
-            <h2>Filtros de perfil</h2>
-            <button type="button" class="btn-link" id="f-reset" aria-label="Restablecer todos los filtros">Limpiar</button>
+            <h2>Filtrar espacios</h2>
+            <button type="button" class="btn-link" id="v-reset" aria-label="Restablecer filtros de búsqueda">Limpiar</button>
           </div>
 
           <div class="field">
-            <label for="f-carrera">Carrera profesional</label>
-            <select id="f-carrera">
-              <option value="">Todas las carreras</option>
-              <option>Ingeniería de Software</option>
-              <option>Administración</option>
-              <option>Diseño</option>
+            <label for="v-tipo">Tipo de espacio</label>
+            <select id="v-tipo">
+              <option value="">Todos los espacios</option>
+              <option value="Parque Zonal">Parque Zonal</option>
+              <option value="Espacio Deportivo">Espacio Deportivo</option>
+              <option value="Ruta de Ciclovía">Ruta de Ciclovía</option>
+              <option value="Área Verde">Área Verde</option>
             </select>
           </div>
 
           <div class="field">
-            <label for="f-nivel">Nivel de experiencia requerido</label>
-            <select id="f-nivel">
-              <option value="">Todos los niveles</option>
-              <option>Sin experiencia</option>
-              <option>Prácticas</option>
+            <label for="v-estado">Disponibilidad</label>
+            <select id="v-estado">
+              <option value="disponibles">Solo con cupos disponibles</option>
+              <option value="todos">Mostrar todos los espacios</option>
             </select>
           </div>
 
           <div class="field">
-            <label for="f-sal">Expectativa salarial mínima: <output id="f-sal-out">S/ 0</output></label>
-            <input type="range" id="f-sal" min="0" max="3000" step="100" value="0">
+            <label for="v-cupos">Cupos mínimos libres: <output id="v-cupos-out">0</output></label>
+            <input type="range" id="v-cupos" min="0" max="50" step="5" value="0">
             <div class="range-hints" aria-hidden="true">
-              <span>S/ 0</span>
-              <span>S/ 1,500</span>
-              <span>S/ 3,000</span>
+              <span>0</span>
+              <span>25</span>
+              <span>50+</span>
             </div>
           </div>
 
           <hr class="sep">
 
-          <h3>Vacantes compatibles</h3>
-          <p class="muted small">Selecciona una oferta para revisar su checklist:</p>
-          <ul id="job-list" class="joblist" aria-label="Lista de vacantes encontradas"></ul>
+          <h3>Espacios encontrados</h3>
+          <p class="muted small">Selecciona un recinto para ver disponibilidad y reglas:</p>
+          <ul id="v-space-list" class="spacelist" aria-label="Lista de espacios filtrados"></ul>
         </aside>
 
-        <!-- Columna 2: Detalle de Vacante y Validador de Requisitos -->
-        <article class="card" aria-live="polite" aria-label="Detalle y validación de la vacante">
-          <div id="job-detail"></div>
+        <!-- Columna 2: Detalle, Disponibilidad y Confirmación de Reserva -->
+        <article class="card" aria-live="polite" aria-label="Detalle y reserva del espacio">
+          <div id="v-space-detail"></div>
         </article>
 
-        <!-- Columna 3: Asistente IA con Control del Usuario -->
-        <aside class="card ai-panel" aria-label="Asistente de inteligencia artificial">
-          <h2>Brechas formativas <span class="tag-ai">IA</span></h2>
-          <p class="muted small">Analizamos la vacante seleccionada frente a tu perfil académico para sugerir mejoras.</p>
+        <!-- Columna 3: Guía de Experiencia (Antes, Durante y Después) -->
+        <aside class="card accent-top" aria-label="Guía de visita e información en vivo">
+          <h2>Tu visita paso a paso <span class="tag-pill">Guía</span></h2>
+          <p class="muted small">Información actualizada por la Municipalidad y los encargados de campo.</p>
 
-          <div class="control-box">
-            <label class="check">
-              <input type="checkbox" id="ai1-toggle" checked>
-              <span>Permitir análisis basado en mi CV</span>
-            </label>
-            <p class="muted tiny">Puedes desactivar esta opción en cualquier momento.</p>
-          </div>
+          <ol class="visit-steps">
+            <li>
+              <strong>Antes de ir:</strong> Verifica los cupos en tiempo real y confirma tu reserva para evitar colas.
+            </li>
+            <li>
+              <strong>Durante tu visita:</strong> Presenta tu código de comprobante y respeta las reglas del recinto.
+            </li>
+            <li>
+              <strong>Después de visitar:</strong> Revisa los avisos del encargado en el canal vecinal del espacio.
+            </li>
+          </ol>
 
-          <div id="ai1-out"></div>
+          <hr class="sep">
+
+          <h3>Últimos avisos del encargado</h3>
+          <div id="v-live-notices" class="notices-box"></div>
         </aside>
       </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- PANTALLA 2: PROFESIONALES Y RECONVERSIÓN LABORAL                      -->
-    <!-- ===================================================================== -->
-    <section id="view-2" role="tabpanel" aria-labelledby="tab-2" class="view" hidden>
-      <div class="view-header">
-        <div>
-          <h1>Centro de carrera y reconversión sectorial</h1>
-          <p class="lead">Monitorea tus procesos activos, compara beneficios y descubre roles compatibles en nuevos sectores.</p>
-        </div>
-        <span class="hci-pill">Visibilidad del estado • Control del algoritmo</span>
-      </div>
-
-      <!-- Bloque Superior: Seguimiento en Tiempo Real -->
-      <section class="card" aria-labelledby="tl-heading">
-        <div class="card-head">
-          <h2 id="tl-heading">Seguimiento de postulación: Analista de Datos — Banco Andino</h2>
-          <span class="badge-live">En proceso activo</span>
-        </div>
-
-        <ol class="timeline" id="timeline"></ol>
-
-        <div class="progress" role="progressbar" aria-label="Progreso de la postulación" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25">
-          <span id="tl-bar"></span>
-        </div>
-
-        <div class="timeline-actions">
-          <button type="button" class="btn" id="tl-next">Simular avance de etapa</button>
-          <p id="tl-status" class="status" role="status" aria-live="polite"></p>
-        </div>
-      </section>
-
-      <!-- Bloque Inferior: Comparador + Motor IA -->
-      <div class="grid2">
-        <!-- Comparador Multiparámetro -->
-        <section class="card" aria-labelledby="comp-heading">
-          <h2 id="comp-heading">Comparador multiparámetro de ofertas</h2>
-          <p class="muted small">Evalúa condiciones clave lado a lado antes de tomar una decisión.</p>
-
-          <div class="tablewrap">
-            <table>
-              <caption class="sr">Comparación de tres ofertas laborales por remuneración, modalidad, crecimiento y fecha de cierre</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Criterio</th>
-                  <th scope="col">Banco Andino</th>
-                  <th scope="col">PagaYa</th>
-                  <th scope="col">Retail Sur</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Remuneración</th>
-                  <td>S/ 5,200</td>
-                  <td><strong>S/ 6,000</strong></td>
-                  <td>S/ 4,500</td>
-                </tr>
-                <tr>
-                  <th scope="row">Modalidad</th>
-                  <td>Híbrido (2 días)</td>
-                  <td><strong>100% Remoto</strong></td>
-                  <td>Presencial</td>
-                </tr>
-                <tr>
-                  <th scope="row">Crecimiento</th>
-                  <td>Alto</td>
-                  <td>Muy alto</td>
-                  <td>Medio</td>
-                </tr>
-                <tr>
-                  <th scope="row">Beneficios</th>
-                  <td>EPS + Bonos</td>
-                  <td>Horario flexible</td>
-                  <td>Vales de alimentos</td>
-                </tr>
-                <tr>
-                  <th scope="row">Fecha límite</th>
-                  <td id="d1"></td>
-                  <td id="d2"></td>
-                  <td id="d3"></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <!-- Motor IA de Habilidades Transferibles -->
-        <section class="card ai-panel" aria-labelledby="ai2-heading">
-          <h2 id="ai2-heading">Habilidades transferibles <span class="tag-ai">IA</span></h2>
-          <p>Compatibilidad estimada con el sector <strong>FinTech</strong>:</p>
-
-          <div class="aff-display">
-            <p class="big" id="aff-num" aria-live="polite">0%</p>
-            <span class="muted small">Índice recalculable en tiempo real</span>
-          </div>
-
-          <div class="progress" role="progressbar" aria-label="Afinidad con el sector FinTech" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-            <span id="aff-bar"></span>
-          </div>
-
-          <fieldset class="sliders-box">
-            <legend class="small bold">Personaliza los criterios de recomendación:</legend>
-
-            <div class="field">
-              <label for="s-sal">Priorizar salario: <output id="o-sal">50</output>%</label>
-              <input type="range" id="s-sal" min="0" max="100" value="50">
-            </div>
-
-            <div class="field">
-              <label for="s-rem">Priorizar trabajo remoto: <output id="o-rem">50</output>%</label>
-              <input type="range" id="s-rem" min="0" max="100" value="50">
-            </div>
-          </fieldset>
-
-          <div class="ai-result">
-            <p>Oferta recomendada para ti: <strong id="aff-best"></strong></p>
-            <p class="muted small">
-              <strong>¿Por qué?</strong> Tus habilidades en <em>gestión de clientes, análisis en Excel y resolución de incidencias</em> se transfieren directamente a operaciones digitales.
-            </p>
-          </div>
-        </section>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- PANTALLA 3: ACCESIBILIDAD, MOVILIDAD Y PRIVACIDAD                     -->
+    <!-- PANTALLA 3: ENCARGADOS DE ESPACIOS (Operación, Etiquetas, Cancelar)   -->
     <!-- ===================================================================== -->
     <section id="view-3" role="tabpanel" aria-labelledby="tab-3" class="view" hidden>
-      <div class="mobile">
-        <div class="mobile-header">
-          <h1>Busca empleo fácil</h1>
-          <p class="muted">Diseño simplificado, lectura clara y control total de tus datos.</p>
+      <div class="view-header">
+        <div>
+          <h1>Panel Operativo de Encargados</h1>
+          <p class="lead">Administra cada espacio en campo, coloca etiquetas de estado, gestiona contingencias y crea chats con vecinos.</p>
+        </div>
+        <span class="hci-pill">Control operativo • Comunicación directa</span>
+      </div>
+
+      <!-- Selector Global del Espacio a Administrar -->
+      <section class="card mb-135" aria-labelledby="enc-select-heading">
+        <div class="enc-selector-bar">
+          <div>
+            <h2 id="enc-select-heading" class="mb-02">Espacio bajo administración</h2>
+            <p class="muted small mb-0">Selecciona el recinto para gestionar etiquetas, estado operativo o canales de chat.</p>
+          </div>
+          <div class="enc-select-control">
+            <label for="enc-space-select" class="sr">Seleccionar espacio a administrar</label>
+            <select id="enc-space-select"></select>
+          </div>
+        </div>
+        <div id="enc-space-summary" class="enc-summary-strip mt-1"></div>
+      </section>
+
+      <div class="grid2-equal">
+        <!-- Columna Izquierda: Etiquetas y Cancelación de Espacio -->
+        <div class="stack-col">
+          <!-- Gestión de Etiquetas -->
+          <section class="card" aria-labelledby="enc-tags-heading">
+            <h2 id="enc-tags-heading">Etiquetas de estado en vivo</h2>
+            <p class="muted small">Las etiquetas ayudan a los vecinos a conocer las condiciones actuales del espacio antes de salir.</p>
+
+            <div id="enc-active-tags" class="tags-cloud" aria-label="Etiquetas activas en este espacio"></div>
+
+            <div class="quick-tags mt-1">
+              <span class="small bold muted">Etiquetas rápidas:</span>
+              <div class="quick-tags-row" id="enc-quick-tags">
+                <button type="button" class="chip-btn" data-tag="Iluminación óptima">+ Iluminación óptima</button>
+                <button type="button" class="chip-btn" data-tag="Césped recién podado">+ Césped recién podado</button>
+                <button type="button" class="chip-btn" data-tag="Hidratación disponible">+ Hidratación disponible</button>
+                <button type="button" class="chip-btn" data-tag="Alta afluencia">+ Alta afluencia</button>
+                <button type="button" class="chip-btn" data-tag="Pista húmeda">+ Pista húmeda</button>
+              </div>
+            </div>
+
+            <form id="form-add-tag" class="inline-form mt-1">
+              <label for="input-new-tag" class="sr">Etiqueta personalizada</label>
+              <input type="text" id="input-new-tag" placeholder="Escribe una etiqueta personalizada..." maxlength="32" required>
+              <button type="submit" class="btn-alt">Poner etiqueta</button>
+            </form>
+          </section>
+
+          <!-- Cancelar o Reactivar Espacio -->
+          <section class="card danger-border" aria-labelledby="enc-cancel-heading">
+            <h2 id="enc-cancel-heading">Contingencias y cancelación de espacio</h2>
+            <p class="muted small">Si ocurre una emergencia climática, mantenimiento urgente o cierre operativo, cancela temporalmente el espacio.</p>
+
+            <div id="enc-cancel-controls"></div>
+          </section>
         </div>
 
-        <!-- Barra de Accesibilidad -->
-        <div class="a11ybar" role="group" aria-label="Herramientas de accesibilidad visual">
-          <button type="button" class="btn-alt" id="btn-font" aria-label="Aumentar o restablecer el tamaño del texto">
-            A+ Tamaño de letra
-          </button>
-          <button type="button" class="btn-alt" id="btn-contrast" aria-pressed="false" aria-label="Activar o desactivar modo de alto contraste">
-            Alto contraste
-          </button>
-        </div>
-
-        <!-- Búsqueda Multimodal por Voz -->
-        <section class="card ai-panel" aria-labelledby="voice-heading">
-          <h2 id="voice-heading">Buscar con la voz <span class="tag-ai">IA</span></h2>
-          <p class="small">Evita escribir formularios largos. Di el puesto o distrito que buscas.</p>
-
-          <button type="button" class="btn big-btn" id="btn-voice" aria-label="Presionar para hablar y buscar empleo">
-            🎤 Toca y habla
-          </button>
-
-          <div class="field mt-1">
-            <label for="voice-text">Lo que entendimos (puedes editar el texto):</label>
-            <input type="text" id="voice-text" placeholder="Aquí aparecerá tu búsqueda...">
+        <!-- Columna Derecha: Crear Chats y Mensajería por Espacio -->
+        <section class="card accent-top" aria-labelledby="enc-chat-heading">
+          <div class="card-head">
+            <h2 id="enc-chat-heading">Chats operativos y vecinales</h2>
+            <span class="badge-live" id="chat-count-badge">0 salas</span>
           </div>
-        </section>
+          <p class="muted small">Crea salas de chat vinculadas a cada espacio para coordinar actividades y responder dudas en tiempo real.</p>
 
-        <!-- Oferta con Glosario en Lenguaje Sencillo -->
-        <article class="card" aria-labelledby="offer3-heading">
-          <span class="badge-simple">Oferta verificada • Cerca de tu zona</span>
-          <h2 id="offer3-heading">Asistente de ventas — Tienda Central</h2>
+          <form id="form-create-chat" class="sub-box">
+            <div class="inline-form">
+              <label for="new-chat-title" class="sr">Nombre del nuevo chat</label>
+              <input type="text" id="new-chat-title" placeholder="Nombre del nuevo chat (ej. Torneo Relámpago Sábado)" required>
+              <button type="submit" class="btn">Crear chat</button>
+            </div>
+          </form>
 
-          <ul class="simple-specs">
-            <li><strong>Sueldo:</strong> S/ 1,800 al mes (en planilla)</li>
-            <li><strong>Horario:</strong> Turno mañana (8:00 a. m. – 4:00 p. m.)</li>
-            <li><strong>Requisito:</strong> Manejo básico de <strong>CRM omnicanal</strong></li>
-          </ul>
+          <div class="chat-layout mt-1">
+            <div class="chat-rooms" role="tablist" aria-label="Salas de chat creadas" id="enc-chat-list"></div>
 
-          <button type="button" class="btn-alt big-btn" id="btn-gloss" aria-expanded="false" aria-controls="gloss">
-            ❓ ¿Qué significa "CRM omnicanal"?
-          </button>
-
-          <div id="gloss" class="gloss" hidden>
-            <strong>Explicación en palabras sencillas:</strong> Es un programa en la computadora donde se guardan los datos de los clientes. <em>"Omnicanal"</em> significa atenderlos por igual en tienda, teléfono, WhatsApp o página web.
+            <div class="chat-window" aria-live="polite">
+              <div class="chat-window-head" id="chat-active-header">Selecciona o crea un chat</div>
+              <div class="chat-messages" id="chat-messages"></div>
+              <form id="form-send-msg" class="inline-form mt-05">
+                <label for="chat-msg-input" class="sr">Escribir mensaje al chat</label>
+                <input type="text" id="chat-msg-input" placeholder="Escribe un aviso o mensaje para los vecinos..." required>
+                <button type="submit" class="btn-alt">Enviar</button>
+              </form>
+            </div>
           </div>
-        </article>
-
-        <!-- Postulación Rápida con Control de Privacidad -->
-        <section class="card" aria-labelledby="post3-heading">
-          <h2 id="post3-heading">Postular con tu perfil guardado</h2>
-          <p class="small muted">Tus datos personales y CV ya están listos. No necesitas volver a llenarlos.</p>
-
-          <div class="privacy-box">
-            <label class="check big-check">
-              <input type="checkbox" id="privacy">
-              <span>Autorizo que mi CV guardado se comparta <strong>únicamente con Tienda Central</strong>.</span>
-            </label>
-          </div>
-
-          <button type="button" class="btn big-btn" id="btn-send" disabled aria-label="Enviar mi perfil guardado a Tienda Central">
-            Enviar mi perfil
-          </button>
-          <p class="muted small mt-05" id="send-hint" role="status">Marca la casilla de autorización para activar el envío.</p>
         </section>
       </div>
     </section>
@@ -325,7 +353,7 @@
 
   <!-- PIE DE PÁGINA -->
   <footer class="footer">
-    <p><strong>Conecta Empleo</strong> — Diseño Centrado en el Usuario (HCI) • Cumplimiento WCAG AA • Protección de Datos Personales</p>
+    <p><strong>ConnecParks</strong> — Municipalidad Ciudadana • Fomento del Deporte, Recreación y Áreas Verdes • Cumplimiento WCAG AA</p>
   </footer>
 
   <!-- NOTIFICACIÓN FLOTANTE GLOBAL (Retroalimentación inmediata) -->
